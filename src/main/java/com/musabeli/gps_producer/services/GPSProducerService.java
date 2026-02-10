@@ -1,5 +1,7 @@
 package com.musabeli.gps_producer.services;
 
+import java.time.LocalDateTime;
+
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -28,7 +30,10 @@ public class GPSProducerService {
                  coordenada.getLatitud(), 
                  coordenada.getLongitud(), 
                  coordenada.getFecha());
-        
+
+        // setear fecha desde el servidor
+        coordenada.setFecha(LocalDateTime.now());
+
         rabbitTemplate.convertAndSend(exchangeName, routingKey, coordenada);
         
         log.info("Coordenada enviada exitosamente a RabbitMQ");
