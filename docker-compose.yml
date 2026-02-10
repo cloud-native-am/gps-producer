@@ -1,0 +1,13 @@
+services:
+  gps-producer:
+    build: .
+    container_name: gps-producer
+    ports:
+      - "8081:8081"
+    networks:
+      - app-network
+    restart: on-failure
+
+networks:
+  app-network:
+    external: true
